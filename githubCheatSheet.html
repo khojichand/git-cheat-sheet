@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Git + GitHub Essential Commands Cheat Sheet</title>
+<style>
+    body { font-family: Arial, sans-serif; margin: 20px; background: #f9f9f9; color: #333; }
+    h1, h2 { color: #2c3e50; }
+    table { border-collapse: collapse; width: 100%; margin-bottom: 20px; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    th { background: #34495e; color: white; }
+    tr:nth-child(even) { background: #f2f2f2; }
+    code { background: #eee; padding: 2px 4px; border-radius: 4px; }
+</style>
+</head>
+<body>
+
+<h1>Git + GitHub Essential Commands Cheat Sheet</h1>
+
+<h2>🏁 Setup & Configuration</h2>
+<table>
+<tr><th>Command</th><th>Purpose</th></tr>
+<tr><td><code>git config --global user.name "Your Name"</code></td><td>Set your Git username</td></tr>
+<tr><td><code>git config --global user.email "you@example.com"</code></td><td>Set your Git email</td></tr>
+<tr><td><code>git config --list</code></td><td>View current Git configuration</td></tr>
+<tr><td><code>git clone &lt;repo-url&gt;</code></td><td>Download a GitHub repo</td></tr>
+</table>
+
+<h2>📂 Branch Management</h2>
+<table>
+<tr><th>Command</th><th>Purpose</th></tr>
+<tr><td><code>git branch</code></td><td>List local branches</td></tr>
+<tr><td><code>git branch -a</code></td><td>List all branches</td></tr>
+<tr><td><code>git checkout &lt;branch&gt;</code></td><td>Switch to a branch</td></tr>
+<tr><td><code>git checkout -b &lt;branch&gt;</code></td><td>Create & switch to a new branch</td></tr>
+<tr><td><code>git push -u origin &lt;branch&gt;</code></td><td>Push new branch to GitHub</td></tr>
+<tr><td><code>git branch -d &lt;branch&gt;</code></td><td>Delete local branch</td></tr>
+<tr><td><code>git push origin --delete &lt;branch&gt;</code></td><td>Delete remote branch</td></tr>
+</table>
+
+<h2>✏️ Making Changes</h2>
+<table>
+<tr><th>Command</th><th>Purpose</th></tr>
+<tr><td><code>git status</code></td><td>See changed files</td></tr>
+<tr><td><code>git add &lt;file&gt;</code></td><td>Stage a file</td></tr>
+<tr><td><code>git add .</code></td><td>Stage all changes</td></tr>
+<tr><td><code>git commit -m "message"</code></td><td>Commit staged changes</td></tr>
+<tr><td><code>git commit -am "message"</code></td><td>Stage & commit tracked files</td></tr>
+</table>
+
+<h2>🔄 Syncing with GitHub</h2>
+<table>
+<tr><th>Command</th><th>Purpose</th></tr>
+<tr><td><code>git pull</code></td><td>Fetch & merge changes</td></tr>
+<tr><td><code>git fetch</code></td><td>Fetch without merging</td></tr>
+<tr><td><code>git push</code></td><td>Push commits to remote</td></tr>
+<tr><td><code>git push origin &lt;branch&gt;</code></td><td>Push specific branch</td></tr>
+</table>
+
+<h2>🔀 Merging & Rebasing</h2>
+<table>
+<tr><th>Command</th><th>Purpose</th></tr>
+<tr><td><code>git merge &lt;branch&gt;</code></td><td>Merge branch into current</td></tr>
+<tr><td><code>git rebase &lt;branch&gt;</code></td><td>Reapply commits on top</td></tr>
+<tr><td><code>git merge --abort</code></td><td>Cancel merge</td></tr>
+<tr><td><code>git rebase --abort</code></td><td>Cancel rebase</td></tr>
+</table>
+
+<h2>🏷 Tags & Releases</h2>
+<table>
+<tr><th>Command</th><th>Purpose</th></tr>
+<tr><td><code>git tag</code></td><td>List tags</td></tr>
+<tr><td><code>git tag v1.0.0</code></td><td>Create tag</td></tr>
+<tr><td><code>git push origin v1.0.0</code></td><td>Push tag to GitHub</td></tr>
+<tr><td><code>git tag -d v1.0.0</code></td><td>Delete local tag</td></tr>
+<tr><td><code>git push origin :refs/tags/v1.0.0</code></td><td>Delete remote tag</td></tr>
+</table>
+
+<h2>🧹 Cleanup & Undo</h2>
+<table>
+<tr><th>Command</th><th>Purpose</th></tr>
+<tr><td><code>git rm &lt;file&gt;</code></td><td>Remove file from tracking</td></tr>
+<tr><td><code>git rm --cached &lt;file&gt;</code></td><td>Stop tracking file</td></tr>
+<tr><td><code>git reset --hard</code></td><td>Discard all local changes</td></tr>
+<tr><td><code>git checkout -- &lt;file&gt;</code></td><td>Discard changes to file</td></tr>
+<tr><td><code>git stash</code></td><td>Save changes temporarily</td></tr>
+<tr><td><code>git stash pop</code></td><td>Reapply stashed changes</td></tr>
+</table>
+
+<h2>🛠 Troubleshooting & Recovery</h2>
+<table>
+<tr><th>Command</th><th>Purpose</th></tr>
+<tr><td><code>pwd</code></td><td>Show current directory path</td></tr>
+<tr><td><code>ls -a</code></td><td>List all files (including hidden ones like <code>.git</code>)</td></tr>
+<tr><td><code>ls .git/refs/heads</code></td><td>List all local branch pointers</td></tr>
+<tr><td><code>git show-ref --heads</code></td><td>Show all local branches with commit hashes</td></tr>
+<tr><td><code>git log --oneline --graph --all</code></td><td>Visualize commit history across all branches</td></tr>
+<tr><td><code>git status</code></td><td>Check current branch and changes</td></tr>
+<tr><td><code>git diff</code></td><td>See unstaged changes</td></tr>
+<tr><td><code>git diff --staged</code></td><td>See staged changes</td></tr>
+<tr><td><code>git checkout &lt;branch&gt;</code></td><td>Switch to another branch</td></tr>
+<tr><td><code>git fetch --all</code></td><td>Update all remote tracking branches</td></tr>
+<tr><td><code>git reset --hard origin/&lt;branch&gt;</code></td><td>Reset local branch to match remote (⚠ overwrites local changes)</td></tr>
+<tr><td><code>git stash</code></td><td>Temporarily save uncommitted changes</td></tr>
+<tr><td><code>git stash pop</code></td><td>Reapply stashed changes</td></tr>
+<tr><td><code>git reflog</code></td><td>View history of branch HEAD changes (great for recovery)</td></tr>
+<tr><td><code>git restore &lt;file&gt;</code></td><td>Discard changes to a file (Git 2.23+)</td></tr>
+<tr><td><code>git clean -fd</code></td><td>Remove untracked files and folders (⚠ irreversible)</td></tr>
+</table>
+
+
+</body>
+</html>
